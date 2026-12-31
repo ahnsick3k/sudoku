@@ -68,15 +68,22 @@ button { touch-action: manipulation; }
   background: var(--bg);
 }
 
-/* Phone container: fills screen on mobile */
+/* Phone container: fills screen on mobile, no mockup */
 .phone-frame {
   position: fixed;
   inset: 0;
   overflow: hidden;
   background: var(--bg);
 }
+.phone-screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+}
+.phone-btn, .phone-island { display: none; }
 
-/* Desktop: center app in phone-shaped frame */
+/* Desktop: iPhone mockup frame (same frame as the Elice portfolio mockups) */
 @media (min-width: 640px) {
   .app-outer {
     background: var(--bg-outer);
@@ -84,20 +91,80 @@ button { touch-action: manipulation; }
     align-items: center;
     justify-content: center;
     min-height: 100dvh;
-    padding: 48px 0;
+    padding: 40px 0;
   }
 
   .phone-frame {
     position: relative;
     inset: auto;
-    width: 390px;
-    height: 844px;
-    border-radius: 44px;
-    overflow: hidden;
+    width: 410px;
+    height: min(864px, calc(100dvh - 80px));
+    padding: 10px;
+    border-radius: 56px;
+    overflow: visible;
     flex-shrink: 0;
+    /* titanium edge */
+    background: linear-gradient(145deg, #e8e6e1 0%, #b8b4ac 18%, #d9d6d0 38%, #9d9991 62%, #cfccc5 82%, #a8a49c 100%);
     box-shadow:
-      0 0 0 1px rgba(0,0,0,0.08),
-      0 20px 60px rgba(0,0,0,0.18);
+      inset 0 0 0 1px rgba(255,255,255,0.55),
+      inset 0 0 0 3px rgba(0,0,0,0.55),
+      0 24px 70px rgba(0,0,0,0.28),
+      0 4px 16px rgba(0,0,0,0.18);
+  }
+  /* black bezel */
+  .phone-frame::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 53px;
+    background: #050505;
+  }
+  .phone-screen {
+    border-radius: 44px;
+    z-index: 1;
+  }
+  /* side buttons */
+  .phone-btn {
+    display: block;
+    position: absolute;
+    width: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #8f8b83, #c9c5bd 55%, #8f8b83);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.35);
+  }
+  .phone-btn-action   { left: -3px; top: 176px; height: 32px; }
+  .phone-btn-vol-up   { left: -3px; top: 228px; height: 58px; }
+  .phone-btn-vol-down { left: -3px; top: 296px; height: 58px; }
+  .phone-btn-power    { right: -3px; top: 248px; height: 92px; }
+  /* Dynamic Island */
+  .phone-island {
+    display: block;
+    position: absolute;
+    top: 11px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 112px;
+    height: 30px;
+    border-radius: 999px;
+    background: #000;
+    z-index: 60;
+    pointer-events: none;
+  }
+  /* UI sized to the frame screen (390x844); board shrinks on short viewports */
+  .sudoku-board {
+    width: min(100%, calc(100dvh - 430px));
+    margin-inline: auto;
+  }
+  .phone-island::after {
+    content: "";
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #2c3e57 0%, #0a0f18 70%);
   }
 }
 

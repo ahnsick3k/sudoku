@@ -42,7 +42,14 @@ export default function SudokuApp() {
   return (
     <div className="app-outer">
       <div className="phone-frame">
-        {content}
+        <span className="phone-btn phone-btn-action" aria-hidden="true" />
+        <span className="phone-btn phone-btn-vol-up" aria-hidden="true" />
+        <span className="phone-btn phone-btn-vol-down" aria-hidden="true" />
+        <span className="phone-btn phone-btn-power" aria-hidden="true" />
+        <div className="phone-screen">
+          {content}
+          <span className="phone-island" aria-hidden="true" />
+        </div>
       </div>
     </div>
   );
